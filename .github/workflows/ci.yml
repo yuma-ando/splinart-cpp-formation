@@ -1,0 +1,15 @@
+name: "Run CI"
+
+on: pull_request
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        build-type:
+          - Debug
+          - Release
+    steps:
+      - run: pixi run -e test test
