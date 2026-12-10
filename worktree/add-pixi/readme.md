@@ -1,1 +1,0 @@
-# splinart-cpp
