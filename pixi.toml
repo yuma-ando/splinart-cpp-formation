@@ -17,3 +17,15 @@ ninja = ">=1.13.2,<2"
 xtensor = ">=0.25,<0.27"
 opencv = ">=5.1.0,<6"
 cli11 = ">=2.7.2,<3"
+
+[feature.test.dependencies]
+gtest = ">=1.18.0,<2"
+
+[feature.test.tasks]
+configure_test = "cmake -G Ninja -S . -B .build -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo"
+build_test = { depends-on = ["configure_test", "build_ninja"] }
+test = { cmd = ".build/tests/test_splinart", depends-on = ["build_test"] }
+
+[environments]
+default = { solve-group = "default" }
+test = { features = ["test"], solve-group = "default" }
