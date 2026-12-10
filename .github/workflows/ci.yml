@@ -22,6 +22,6 @@ jobs:
         with:
           pixi-version: v0.84.1
           environments: ${{ matrix.environment }}
-          cache: true
+          cache: false
 
       - run: pixi run -e ${{ matrix.environment }} test
