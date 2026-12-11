@@ -9,3 +9,4 @@ test_image_result.png
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+worktree/
