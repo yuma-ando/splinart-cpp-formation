@@ -1,0 +1,17 @@
+name: "Run doc"
+
+on: pull_request
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build static files
+        id: build
+        run: pixi run -e doc doc
+
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v3 # or specific "vX.X.X" version tag for this action
+        with:
+          path: doc/build/html/
