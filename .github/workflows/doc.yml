@@ -1,6 +1,11 @@
 name: "Run doc"
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'doc/**'
+      - '.github/workflows/doc.yml'
   pull_request:
     paths:
       - 'doc/**'
@@ -31,7 +36,7 @@ jobs:
           path: doc/build/html/
 
   deploy:
-    if: github.repository == 'yuma-ando/splinart-cpp-formation' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     needs: build
     permissions:
