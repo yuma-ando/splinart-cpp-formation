@@ -36,8 +36,20 @@ configure_test = "cmake -G Ninja -S . -B .build -DBUILD_TESTS=ON -DCMAKE_BUILD_T
 build_test = { depends-on = ["configure_test", "build_ninja"] }
 test = { cmd = ".build/tests/test_splinart", depends-on = ["build_test"] }
 
+[feature.doc.dependencies]
+sphinx = ">=8.2,<9"
+pydata-sphinx-theme = ">=0.24.0,<0.25"
+doxygen = ">=1.18.0,<2"
+breathe = ">=5.1.0,<6"
+myst-parser = ">=5.1.0,<6"
+make = ">=4.4.1,<5"
+
+[feature.doc.tasks]
+doc = { cmd = "make html", cwd = "doc" }
+
 [environments]
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
 test-clang = { features = ["test", "clang"] }
 lint = { features = ["lint"], solve-group = "default" }
+doc = { features = ["doc"], no-default-feature = true }
