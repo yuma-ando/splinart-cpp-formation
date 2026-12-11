@@ -8,7 +8,6 @@ jobs:
     steps:
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environment: doc
           cache: true
       - name: Build static files
         id: build
