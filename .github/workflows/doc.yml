@@ -6,6 +6,7 @@ on:
     paths:
       - 'doc/**'
       - '.github/workflows/doc.yml'
+
   pull_request:
     paths:
       - 'doc/**'
