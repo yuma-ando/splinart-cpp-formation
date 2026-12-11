@@ -27,6 +27,10 @@ clangxx = "*"
 [feature.clang.activation.env]
 CXX = "clang++"
 
+[feature.lint.dependencies]
+pre-commit = ">=4.7.0,<5"
+cppcheck = ">=2.22.0,<3"
+
 [feature.test.tasks]
 configure_test = "cmake -G Ninja -S . -B .build -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo"
 build_test = { depends-on = ["configure_test", "build_ninja"] }
@@ -36,3 +40,4 @@ test = { cmd = ".build/tests/test_splinart", depends-on = ["build_test"] }
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
 test-clang = { features = ["test", "clang"] }
+lint = { features = ["lint"], solve-group = "default" }
